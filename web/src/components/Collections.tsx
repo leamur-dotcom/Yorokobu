@@ -127,13 +127,23 @@ export const Collections: React.FC<CollectionsProps> = ({ onSelectItemForCommiss
 
                   {/* Hover Overlay Button */}
                   <div className="absolute inset-0 bg-[#211d1a]/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-4">
-                    <button
-                      onClick={() => setActiveModalItem(item)}
-                      className="px-4 py-2 bg-[#f7f4ed] text-[#211d1a] font-medium text-xs rounded-lg shadow-lg flex items-center gap-2 transform translate-y-2 group-hover:translate-y-0 transition-all cursor-pointer hover:bg-[#eae4d5]"
-                    >
-                      <Eye className="w-4 h-4 text-[#34548d]" />
-                      Ver detalles y ficha técnica
-                    </button>
+                    {item.category === 'azulejos' ? (
+                      <a
+                        href="/azulejos-murales-a-medida/"
+                        className="px-4 py-2 bg-[#f7f4ed] text-[#211d1a] font-medium text-xs rounded-lg shadow-lg flex items-center gap-2 transform translate-y-2 group-hover:translate-y-0 transition-all hover:bg-[#eae4d5]"
+                      >
+                        <Eye className="w-4 h-4 text-[#34548d]" />
+                        Explorar la página de azulejos
+                      </a>
+                    ) : (
+                      <button
+                        onClick={() => setActiveModalItem(item)}
+                        className="px-4 py-2 bg-[#f7f4ed] text-[#211d1a] font-medium text-xs rounded-lg shadow-lg flex items-center gap-2 transform translate-y-2 group-hover:translate-y-0 transition-all cursor-pointer hover:bg-[#eae4d5]"
+                      >
+                        <Eye className="w-4 h-4 text-[#34548d]" />
+                        Ver detalles y ficha técnica
+                      </button>
+                    )}
                   </div>
                 </div>
 

@@ -1,146 +1,106 @@
-import React, { useState, useEffect } from 'react';
-import { Menu, X, Send } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Menu, X } from 'lucide-react';
+import { Container } from './ui/Container';
+import { Button } from './ui/Button';
 
 interface HeaderProps {
   onOpenCommission: () => void;
+  isSubpage?: boolean;
 }
 
-export const Header: React.FC<HeaderProps> = ({ onOpenCommission }) => {
-  const [scrollProgress, setScrollProgress] = useState(0);
+const NAV = [
+  { label: 'Inicio', hash: '#top' },
+  { label: 'Colección', hash: '#coleccion' },
+  { label: 'El Oficio', hash: '#oficio' },
+  { label: 'Encargos', hash: '#encargo' },
+  { label: 'Contacto', hash: '#contacto' },
+];
+
+export const Header: React.FC<HeaderProps> = ({ onOpenCommission, isSubpage = false }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
-      if (totalHeight > 0) {
-        const currentProgress = (window.scrollY / totalHeight) * 100;
-        setScrollProgress(Math.min(100, Math.max(0, currentProgress)));
-      }
-      setIsScrolled(window.scrollY > 40);
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setIsScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  const hrefFor = (hash: string) => (isSubpage ? `/${hash}` : hash);
+
   return (
-    <>
-      {/* Wax cord top progress bar */}
-      <div className="fixed top-0 left-0 right-0 z-50 h-1.5 bg-[#eae4d5]">
-        <div
-          className="h-full bg-[#211d1a] transition-all duration-150 ease-out relative"
-          style={{ width: `${scrollProgress}%` }}
+    <header
+      className={`fixed inset-x-0 top-0 z-50 border-b bg-paper/95 backdrop-blur-md transition-shadow duration-300 ${
+        isScrolled || mobileMenuOpen
+          ? 'border-ink/8 shadow-[0_8px_30px_rgba(33,29,26,0.05)]'
+          : 'border-transparent'
+      }`}
+    >
+      <Container className="flex h-[4.5rem] items-center justify-between lg:h-20">
+        <a href={hrefFor('#top')} className="group flex flex-col leading-none">
+          <span className="font-serif text-[1.35rem] font-semibold tracking-tight text-ink sm:text-[1.5rem]">
+            Yorokobu
+          </span>
+          <span className="mt-1 text-[10px] uppercase tracking-[0.32em] text-ink/50 group-hover:text-terracotta transition-colors">
+            Cerámica
+          </span>
+        </a>
+
+        <nav className="hidden items-center gap-8 lg:flex" aria-label="Principal">
+          {NAV.map((item) => (
+            <a
+              key={item.hash}
+              href={hrefFor(item.hash)}
+              className="text-[12px] uppercase tracking-[0.18em] text-ink/70 hover:text-ink transition-colors"
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="hidden lg:block">
+          <Button onClick={onOpenCommission} className="px-5 py-2.5 text-[11px]">
+            Encargar pieza
+          </Button>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setMobileMenuOpen((open) => !open)}
+          className="lg:hidden p-2 text-ink cursor-pointer"
+          aria-label={mobileMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
+          aria-expanded={mobileMenuOpen}
         >
-          <div className="absolute right-0 top-1/2 -translate-y-1/2 w-3 h-3 bg-[#c35232] border-2 border-[#211d1a] rounded-full shadow-sm" />
-        </div>
-      </div>
+          {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+        </button>
+      </Container>
 
-      <header
-        className={`fixed top-1.5 left-0 right-0 z-40 transition-all duration-300 ${
-          isScrolled
-            ? 'bg-[#f7f4ed]/95 backdrop-blur-md shadow-sm border-b border-[#211d1a]/10 py-3'
-            : 'bg-transparent py-5'
-        }`}
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-          {/* Logo */}
-          <a
-            href="#top"
-            className="group flex items-center gap-2 text-xl sm:text-2xl font-serif font-bold tracking-tight text-[#211d1a]"
-          >
-            <span className="relative">
-              Yorokobu
-              <span className="absolute -bottom-1 left-0 right-0 h-0.5 bg-[#c35232] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
-            </span>
-            <span className="text-sm sm:text-base font-sans font-normal text-[#34548d] italic">
-              Cerámica
-            </span>
-          </a>
-
-          {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-[#211d1a]">
-            <a href="#colecciones" className="hover:text-[#c35232] transition-colors">
-              Colecciones
-            </a>
-            <a href="#talleres" className="hover:text-[#c35232] transition-colors">
-              Talleres
-            </a>
-            <a href="#bitacora" className="hover:text-[#c35232] transition-colors">
-              Bitácora
-            </a>
-            <a href="#sobre" className="hover:text-[#c35232] transition-colors">
-              Estudio
-            </a>
-          </nav>
-
-          {/* Action Button */}
-          <div className="hidden sm:flex items-center gap-3">
-            <button
-              onClick={onOpenCommission}
-              className="px-4 py-2 text-sm font-medium text-[#f7f4ed] bg-[#211d1a] rounded-lg hover:bg-[#c35232] transition-all flex items-center gap-2 shadow-sm cursor-pointer"
-            >
-              <Send className="w-4 h-4" />
-              Pedir un encargo
-            </button>
-          </div>
-
-          {/* Mobile Menu Trigger */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 text-[#211d1a] hover:bg-[#eae4d5] rounded-lg transition-colors cursor-pointer"
-            aria-label="Abrir menú"
-          >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
-        </div>
-
-        {/* Mobile Dropdown */}
-        {mobileMenuOpen && (
-          <div className="md:hidden bg-[#f7f4ed] border-b border-[#211d1a]/10 px-6 py-6 shadow-xl flex flex-col gap-4 animate-in slide-in-from-top duration-200">
-            <a
-              href="#colecciones"
-              onClick={() => setMobileMenuOpen(false)}
-              className="text-base font-medium text-[#211d1a] hover:text-[#c35232]"
-            >
-              Colecciones
-            </a>
-            <a
-              href="#talleres"
-              onClick={() => setMobileMenuOpen(false)}
-              className="text-base font-medium text-[#211d1a] hover:text-[#c35232]"
-            >
-              Talleres
-            </a>
-            <a
-              href="#bitacora"
-              onClick={() => setMobileMenuOpen(false)}
-              className="text-base font-medium text-[#211d1a] hover:text-[#c35232]"
-            >
-              Bitácora
-            </a>
-            <a
-              href="#sobre"
-              onClick={() => setMobileMenuOpen(false)}
-              className="text-base font-medium text-[#211d1a] hover:text-[#c35232]"
-            >
-              Estudio
-            </a>
-            <div className="pt-2 border-t border-[#eae4d5]">
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenCommission();
-                }}
-                className="w-full py-3 text-center text-sm font-medium text-[#f7f4ed] bg-[#211d1a] rounded-lg hover:bg-[#c35232] transition-colors flex items-center justify-center gap-2"
+      {mobileMenuOpen && (
+        <div className="lg:hidden border-t border-ink/8 bg-paper">
+          <Container className="flex flex-col gap-1 py-6">
+            {NAV.map((item) => (
+              <a
+                key={item.hash}
+                href={hrefFor(item.hash)}
+                onClick={() => setMobileMenuOpen(false)}
+                className="py-3 text-sm uppercase tracking-[0.16em] text-ink"
               >
-                <Send className="w-4 h-4" />
-                Pedir un encargo
-              </button>
-            </div>
-          </div>
-        )}
-      </header>
-    </>
+                {item.label}
+              </a>
+            ))}
+            <Button
+              className="mt-4 w-full"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onOpenCommission();
+              }}
+            >
+              Encargar pieza
+            </Button>
+          </Container>
+        </div>
+      )}
+    </header>
   );
 };
