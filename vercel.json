@@ -1,5 +1,15 @@
 {
   "version": 2,
   "buildCommand": "npm --prefix web run build",
-  "outputDirectory": "web/dist"
+  "outputDirectory": "web/dist",
+  "rewrites": [
+    {
+      "source": "/azulejos-murales-a-medida",
+      "destination": "/"
+    },
+    {
+      "source": "/azulejos-murales-a-medida/",
+      "destination": "/"
+    }
+  ]
 }
