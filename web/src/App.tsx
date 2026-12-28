@@ -1,21 +1,23 @@
 import React, { useState } from 'react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
-import { FeaturedCollection } from './components/FeaturedCollection';
-import { Craft } from './components/Craft';
-import { Values } from './components/Values';
-import { Testimonials } from './components/Testimonials';
+import { Collections } from './components/Collections';
+import { Workshops } from './components/Workshops';
+import { Blog } from './components/Blog';
+import { About } from './components/About';
 import { CommissionForm } from './components/CommissionForm';
 import { Footer } from './components/Footer';
-import { AzulejosMuralesPage } from './components/AzulejosMuralesPage';
-import { COLLECTION_ITEMS } from './data/ceramics';
+import GaleriaYorokobu from './components/GaleriaYorokobu';
 import { CollectionItem } from './types';
 
 export default function App() {
   const [preselectedItem, setPreselectedItem] = useState<CollectionItem | null>(null);
 
   const handleOpenCommission = () => {
-    document.getElementById('encargo')?.scrollIntoView({ behavior: 'smooth' });
+    const el = document.getElementById('encargo');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
   };
 
   const handleSelectItemForCommission = (item: CollectionItem) => {
@@ -23,35 +25,33 @@ export default function App() {
     handleOpenCommission();
   };
 
-  if (window.location.pathname.replace(/\/+$/, '') === '/azulejos-murales-a-medida') {
-    const azulejosItem = COLLECTION_ITEMS.find((item) => item.id === 'azulejo-mural-mediterraneo');
-    if (azulejosItem) {
-      return (
-        <AzulejosMuralesPage
-          item={azulejosItem}
-          onSelectItemForCommission={handleSelectItemForCommission}
-          preselectedItem={preselectedItem}
-          onClearPreselection={() => setPreselectedItem(null)}
+  return (
+    <div className="min-h-screen bg-[#f7f4ed] text-[#211d1a] selection:bg-[#34548d] selection:text-white flex flex-col font-sans">
+      <Header
+        onOpenCommission={handleOpenCommission}
+      />
+
+      <main className="flex-1">
+        <Hero
           onOpenCommission={handleOpenCommission}
         />
-      );
-    }
-  }
 
-  return (
-    <div className="flex min-h-screen flex-col bg-paper text-ink antialiased">
-      <Header onOpenCommission={handleOpenCommission} />
-      <main className="flex-1">
-        <Hero onOpenCommission={handleOpenCommission} />
-        <FeaturedCollection onSelectItemForCommission={handleSelectItemForCommission} />
-        <Craft />
-        <Values />
-        <Testimonials />
+        <Collections
+          onSelectItemForCommission={handleSelectItemForCommission}
+        />
+
+        <Workshops />
+
+        <Blog />
+
+        <About />
+
         <CommissionForm
           preselectedItem={preselectedItem}
           onClearPreselection={() => setPreselectedItem(null)}
         />
       </main>
+
       <Footer />
     </div>
   );
