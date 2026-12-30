@@ -43,7 +43,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCommission }) => {
                 onClick={onOpenCommission}
                 className="px-6 py-3.5 text-base font-medium text-[#f7f4ed] bg-[#211d1a] hover:bg-[#c35232] rounded-xl transition-all shadow-md hover:shadow-lg flex items-center gap-2.5 cursor-pointer group"
               >
-                Solicitar un encargo
+                Encargar mi azulejo
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </button>
 
@@ -54,6 +54,11 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCommission }) => {
                 Ver colecciones
               </a>
             </div>
+
+            <p className="text-sm text-[#211d1a]/70 -mt-4 mb-10">
+              Retratos de mascotas desde <strong>85 €</strong> · azulejos desde <strong>45 €</strong> ·
+              boceto antes del horno · presupuesto en 24-48 h, sin compromiso
+            </p>
 
             {/* Studio Key Facts */}
             <dl className="w-full grid grid-cols-3 gap-4 pt-6 border-t border-[#211d1a]/15 text-left">

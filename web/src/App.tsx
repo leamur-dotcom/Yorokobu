@@ -52,6 +52,13 @@ export default function App() {
         />
       </main>
 
+      <button
+        onClick={handleOpenCommission}
+        className="fixed bottom-4 left-4 right-4 z-40 sm:hidden py-3.5 rounded-full bg-[#c35232] text-white font-bold shadow-xl"
+      >
+        Encargar mi azulejo
+      </button>
+
       <Footer />
     </div>
   );

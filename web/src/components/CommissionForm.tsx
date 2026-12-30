@@ -64,6 +64,11 @@ export const CommissionForm: React.FC<CommissionFormProps> = ({
 
     const ref = `YRK-${Math.floor(100000 + Math.random() * 900000)}`;
     setCommissionRef(ref);
+    const subject = encodeURIComponent(`Encargo Yorokobu ${ref}: ${projectType}`);
+    const body = encodeURIComponent(
+      `Nombre: ${name}\nEmail: ${email}\nTipo de proyecto: ${projectType}\nCantidad: ${quantity}\nDimensiones: ${dimensions}\nPresupuesto orientativo: ~${totalEstPrice} € (~${totalEstWeeks} semanas)\n\nIdea:\n${details}`
+    );
+    window.location.href = `mailto:hola@yorokobuceramica.com?subject=${subject}&body=${body}`;
     setIsSubmitted(true);
   };
 
@@ -231,7 +236,7 @@ export const CommissionForm: React.FC<CommissionFormProps> = ({
                 className="w-full py-4 bg-[#211d1a] hover:bg-[#c35232] text-[#f7f4ed] font-bold text-sm sm:text-base rounded-2xl transition-all shadow-lg flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Send className="w-4 h-4" />
-                Enviar propuesta de encargo
+                Pedir presupuesto sin compromiso
               </button>
 
             </form>
@@ -242,7 +247,7 @@ export const CommissionForm: React.FC<CommissionFormProps> = ({
               </div>
 
               <h3 className="font-serif text-3xl font-bold text-[#211d1a]">
-                ¡Propuesta Recibida!
+                ¡Casi listo!
               </h3>
 
               <div className="p-4 bg-[#f7f4ed] rounded-2xl border-2 border-[#211d1a] max-w-md mx-auto text-left space-y-2 text-xs font-mono">
@@ -254,7 +259,7 @@ export const CommissionForm: React.FC<CommissionFormProps> = ({
               </div>
 
               <p className="text-xs text-[#211d1a]/80 max-w-md mx-auto leading-relaxed">
-                Revisaremos tu consulta en el estudio de Barcelona y te responderemos a <strong>{email}</strong> con un boceto en acuarela y la ficha técnica de esmaltado.
+                Se abrió tu correo con la consulta ya redactada: tocá enviar y la recibimos en el estudio. Te respondemos a <strong>{email}</strong> en 24-48 h con propuesta y presupuesto.
               </p>
 
               <button
